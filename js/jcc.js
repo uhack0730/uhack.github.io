@@ -107,7 +107,7 @@
     try { localStorage.setItem(key, JSON.stringify(value)); return true; }
     catch (_) {
       storageAvailable = false;
-      notice('浏览器存储不可用或空间不足。当前改动无法保存，离开前请手动记录。');
+      notice('浏览器存储不可用或空间不足。当前仍可编辑和分享；离开前请复制分享链接。');
       return false;
     }
   }
@@ -301,6 +301,15 @@
     return ok;
   }
 
+  function openShare() {
+    if (!canShare()) return;
+    shareSnapshot = normalize(model);
+    if (!shareSnapshot.title.trim()) shareSnapshot.title = '未命名阵容';
+    $('share-url').value = location.origin + location.pathname + '#lineup=' + encode(shareSnapshot);
+    $('share-dialog').showModal();
+    $('native-share').hidden = !(navigator.share && window.isSecureContext);
+  }
+
   function readHash() {
     if (!location.hash.startsWith('#lineup=')) return false;
     try {
@@ -331,7 +340,7 @@
     }
   } catch (_) {
     storageAvailable = false;
-    notice('暂时无法读取本机记录，原有记录未覆盖。当前仍可编辑，但改动无法保存。');
+    notice('暂时无法读取本机记录，原有记录未覆盖。仍可编辑阵容并生成分享链接。');
   }
 
   render();
@@ -372,11 +381,12 @@
     const snapshot = normalize(model);
     snapshot.title = snapshot.title.trim();
     const next = [{ id, lineup: snapshot }, ...collection.filter(entry => entry.id !== id)];
-    if (!persist(STORAGE, next)) { toast('未保存，请手动记录阵容后检查浏览器存储'); return; }
+    if (!persist(STORAGE, next)) { toast('未保存，请复制分享链接保留阵容'); return; }
     collection = next; activeId = id; model = snapshot; dirty = false;
     render(); rememberDraft(); toast('已保存到本机');
   });
   $('search').addEventListener('input', renderCollection);
+  $('share-lineup').addEventListener('click', openShare);
   $('copy-link').addEventListener('click', () => copy($('share-url').value, $('share-url')));
   $('copy-text').addEventListener('click', async () => {
     const value = toText(shareSnapshot);
