@@ -85,13 +85,13 @@ permalink: /jcc/
         <div class="section-heading"><h2 id="collection-heading">本机阵容</h2><span id="saved-count" class="count">0</span></div>
         <label class="search-label"><span class="sr-only">搜索收藏的阵容</span><input id="search" type="search" placeholder="搜索阵容、棋子…" autocomplete="off"></label>
         <div id="saved-list" class="saved-list"></div>
-        <div class="storage-note"><span aria-hidden="true">◈</span><p>收藏仅保存在当前浏览器。</p></div>
+        <div class="storage-note"><span aria-hidden="true">◈</span><p>收藏仅保存在当前浏览器。<br>发给朋友，请使用分享链接。</p></div>
       </aside>
 
       <section class="editor" aria-label="阵容编辑器">
         <div class="editor-top panel">
           <div class="title-fields"><label class="sr-only" for="lineup-title">阵容名称</label><input id="lineup-title" maxlength="40" placeholder="给阵容起个名字" autocomplete="off"><div class="meta-row"><label for="season">赛季 / 版本</label><input id="season" maxlength="24" placeholder="手动填写" autocomplete="off"><span class="draft-badge" id="draft-status">草稿</span></div></div>
-          <div class="actions"><button class="button secondary" id="save-lineup">保存到本机</button></div>
+          <div class="actions"><button class="button secondary" id="save-lineup">保存到本机</button><button class="button primary" id="share-lineup">分享阵容 <span aria-hidden="true">↗</span></button></div>
         </div>
 
         <div class="battle-layout">
@@ -114,7 +114,7 @@ permalink: /jcc/
         </div>
 
         <section class="notes-panel panel" aria-labelledby="notes-heading">
-          <div class="section-heading"><h2 id="notes-heading">阵容笔记</h2><span class="muted">随阵容保存到本机</span></div>
+          <div class="section-heading"><h2 id="notes-heading">阵容笔记</h2><span class="muted">随分享链接一起保存</span></div>
           <div class="notes-grid"><label class="field">核心羁绊<input id="traits" maxlength="120" placeholder="例如：填写羁绊名称与数量"></label><label class="field">强化符文<input id="augments" maxlength="120" placeholder="优先选择 / 可用替代"></label></div>
           <label class="field">运营思路<textarea id="notes" maxlength="1200" rows="5" placeholder="什么时候升级、什么时候搜牌？装备怎么分配？哪些棋子可以替换？"></textarea></label>
           <details class="game-code"><summary>游戏内阵容码 <span>可选</span></summary><label class="field"><span class="sr-only">游戏内阵容码</span><textarea id="game-code" maxlength="2000" rows="3" placeholder="粘贴从金铲铲游戏中复制的阵容码"></textarea></label><div class="code-bottom"><p>原样保存已有阵容码；网页站位不会自动转换为游戏导入码。</p><button class="button secondary small" id="copy-game-code">复制阵容码</button></div></details>
@@ -143,7 +143,7 @@ permalink: /jcc/
       'use strict';
       // Base64 is reversible encoding, not encryption or server-side authentication.
       const passwordBase64 = 'dWhhY2tfeWFuZw==';
-      const sources = ["{{ '/js/jcc.js?v=3' | prepend: site.baseurl }}","{{ '/js/jcc-data.js' | prepend: site.baseurl }}","{{ '/js/jcc-artifact-data.js' | prepend: site.baseurl }}","{{ '/js/jcc-artifacts.js' | prepend: site.baseurl }}","{{ '/js/jcc-catalog.js?v=artifacts1' | prepend: site.baseurl }}"];
+      const sources = ["{{ '/js/jcc.js?v=4' | prepend: site.baseurl }}","{{ '/js/jcc-data.js' | prepend: site.baseurl }}","{{ '/js/jcc-artifact-data.js' | prepend: site.baseurl }}","{{ '/js/jcc-artifacts.js' | prepend: site.baseurl }}","{{ '/js/jcc-catalog.js?v=artifacts1' | prepend: site.baseurl }}"];
       const form = document.getElementById('access-form');
       const password = document.getElementById('access-password');
       const button = document.getElementById('access-submit');
